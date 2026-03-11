@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  prompt-router:
+    build: .
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    stdin_open: true # Allows text input on docker run
+    tty: true        # Required for interactive cli
+    volumes:
+      - ./route_log.jsonl:/app/route_log.jsonl
